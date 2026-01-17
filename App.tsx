@@ -1,11 +1,15 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { View, StyleSheet } from "react-native";
+import ClickWheel from "./components/ClickWheel";
+import ConsoleButton from "./components/ConsoleButton";
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <ClickWheel />
+      <View style={styles.bottomControls}>
+        <ConsoleButton label="SHUFFLE" />
+        <ConsoleButton label="REPEAT" />
+      </View>
     </View>
   );
 }
@@ -13,8 +17,16 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#0F0F12",
+    justifyContent: "center",
+    alignItems: "center",
   },
+
+  bottomControls: {
+  marginTop: 28,
+  flexDirection: "row",
+  justifyContent: "center",
+  gap: 20,
+},
+
 });
